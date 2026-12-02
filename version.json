@@ -1,10 +1,9 @@
 {
-  "version": "0.84",
-  "file": "releases/skyrig_studio_v0.84.py",
-  "sha256": "6c70ca63f043410779ee64e3f4609380106c2333a034984d6be364d3ed003fcc",
-  "date": "2026-11-24",
+  "version": "0.85",
+  "file": "releases/skyrig_studio_v0.85.py",
+  "sha256": "14c321c16b54a0d57e06c1ad1774984104afa7e657a0e1155f043c184a7ba0a3",
+  "date": "2026-12-02",
   "notes": [
-    "HDRI White balance (Kelvin, 6500 K = unchanged) and Tint (green-magenta) in HDRI settings, next to Saturation (Expert mode): only the map changes color, Corona Sun keeps its own; saved in presets and kept on Prev / Next",
-    "Window icon: the logo keeps its proportions (it was squeezed in the HDRI Library title bar)"
+    "Sun search on a new HDRI is 3-4 times faster with the same result (16K map: about 5 s instead of 15-18 s): the position refinement reads only the pixels around the sun instead of whole rows of the map"
   ]
 }

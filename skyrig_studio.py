@@ -52,7 +52,7 @@ import pymxs
 from PySide6 import QtWidgets, QtCore, QtGui
 import qtmax
 
-VERSION = "0.84"
+VERSION = "0.85"
 WINDOW_TITLE = "SkyRig Studio v" + VERSION
 COPYRIGHT_TEXT = "Script created with the help of Claude AI by Vasiliy Kanevskiy, 2026."
 CONTACT_EMAIL = "kanevskiy.vasiliy@gmail.com"
@@ -1192,9 +1192,9 @@ FINDSUN_OPEN_MXS = r"""
   local w = SE_bm.width, h = SE_bm.height
   local sw = w, sh = h
   SE_small = SE_bm
-  if w > 2048 then (
-   sw = 2048
-   sh = (h * 2048.0 / w) as integer
+  if w > 1024 then (
+   sw = 1024
+   sh = (h * 1024.0 / w) as integer
    SE_small = bitmap sw sh hdr:true color:black
    copy SE_bm SE_small
   )
@@ -1235,14 +1235,18 @@ FINDSUN_REFINE_MXS = r"""
  local w = SE_bm.width, h = SE_bm.height
  local cx = @CX@, cy = @CY@, R = @R@
  local y0 = amax #(0, cy - R), y1 = amin #(h-1, cy + R)
+ local n = amin #(2*R + 1, w)
+ local xs = (mod (cx - R + 4*w) w) as integer
+ local n1 = amin #(n, w - xs), n2 = n - n1
  local rowsData = #()
  local mL = -1.0
  for y = y0 to y1 do (
-  local row = getPixels SE_bm [0,y] w
+  -- читаются только пиксели окна (с переходом через шов карты), а не вся строка 16K
+  local seg = getPixels SE_bm [xs,y] n1
+  if n2 > 0 do seg = join seg (getPixels SE_bm [0,y] n2)
   local vals = #()
-  for dx = -R to R do (
-   local x = mod (cx + dx + w) w
-   local c = row[x+1]
+  for di = 1 to seg.count do (
+   local c = seg[di]
    local l = c.r*0.2126 + c.g*0.7152 + c.b*0.0722
    append vals l
    if l > mL then mL = l
@@ -1408,7 +1412,11 @@ def find_brightest(path, progress=None):
             r = rt.execute(FINDSUN_REFINE_MXS.replace("@CX@", str(cx)).replace("@CY@", str(cy))
                            .replace("@R@", str(R)))
             px, py, peak = float(r[0]), float(r[1]), float(r[2])
-            cx, cy = int(px), int(py)
+            ncx, ncy = int(px), int(py)
+            done = it > 0 and abs(ncx - cx) <= 1 and abs(ncy - cy) <= 1   # центр больше не сдвигается
+            cx, cy = ncx, ncy
+            if done:
+                break
         report(100, "Done")
         u = (px / w) % 1.0
         return u, py / h, peak / 255.0

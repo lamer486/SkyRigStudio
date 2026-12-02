@@ -1,5 +1,8 @@
 # История версий
 
+## v0.85 — 2026-12-02
+- Sun search on a new HDRI is 3-4 times faster with the same result (16K map: about 5 s instead of 15-18 s): the position refinement reads only the pixels around the sun instead of whole rows of the map
+
 ## v0.84 — 2026-11-24
 - HDRI White balance (Kelvin, 6500 K = unchanged) and Tint (green-magenta) in HDRI settings, next to Saturation (Expert mode): only the map changes color, Corona Sun keeps its own; saved in presets and kept on Prev / Next
 - Window icon: the logo keeps its proportions (it was squeezed in the HDRI Library title bar)
