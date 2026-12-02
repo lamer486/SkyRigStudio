@@ -52,7 +52,7 @@ import pymxs
 from PySide6 import QtWidgets, QtCore, QtGui
 import qtmax
 
-VERSION = "0.85"
+VERSION = "0.86"
 WINDOW_TITLE = "SkyRig Studio v" + VERSION
 COPYRIGHT_TEXT = "Script created with the help of Claude AI by Vasiliy Kanevskiy, 2026."
 CONTACT_EMAIL = "kanevskiy.vasiliy@gmail.com"
@@ -3097,6 +3097,7 @@ def make_spin(lo, hi, step, decimals=2, suffix="", default=None, pixel_divider=N
         s.pixel_divider = pixel_divider
     if suffix:
         s.setSuffix(suffix)
+    s.editingFinished.connect(lambda sp=s: sp.lineEdit().setModified(False))   # ввод зафиксирован
     return s
 
 
@@ -9836,7 +9837,10 @@ class SafeEnvironment(QtWidgets.QWidget):
             if sp._arrow_press:
                 return True
             le = sp.lineEdit()
-            if le is not None and le.isModified():       # введено, но ещё не зафиксировано Enter-ом
+            # введено, но ещё не зафиксировано Enter-ом. Флаг isModified Qt сам не сбрасывает, поэтому без
+            # проверки фокуса одно когда-то введённое число навсегда блокировало обновление окна из сцены
+            # (новые камеры не появлялись в списке тумана и т. п.)
+            if le is not None and le.isModified() and sp.hasFocus():
                 return True
         return False
 

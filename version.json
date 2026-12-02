@@ -1,9 +1,9 @@
 {
-  "version": "0.85",
-  "file": "releases/skyrig_studio_v0.85.py",
-  "sha256": "14c321c16b54a0d57e06c1ad1774984104afa7e657a0e1155f043c184a7ba0a3",
+  "version": "0.86",
+  "file": "releases/skyrig_studio_v0.86.py",
+  "sha256": "17f5898bba855774803d90fa50b41381489b38f4091c1e09734e2a1898a7228f",
   "date": "2026-12-02",
   "notes": [
-    "Sun search on a new HDRI is 3-4 times faster with the same result (16K map: about 5 s instead of 15-18 s): the position refinement reads only the pixels around the sun instead of whole rows of the map"
+    "Fix: after a number was typed into any field, the window stopped refreshing from the scene (new cameras did not appear in the fog list, manual changes in the scene were not picked up)"
   ]
 }

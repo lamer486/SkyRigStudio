@@ -1,5 +1,8 @@
 # История версий
 
+## v0.86 — 2026-12-02
+- Fix: after a number was typed into any field, the window stopped refreshing from the scene (new cameras did not appear in the fog list, manual changes in the scene were not picked up)
+
 ## v0.85 — 2026-12-02
 - Sun search on a new HDRI is 3-4 times faster with the same result (16K map: about 5 s instead of 15-18 s): the position refinement reads only the pixels around the sun instead of whole rows of the map
 
